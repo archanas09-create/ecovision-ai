@@ -1,4 +1,4 @@
-const MODEL_URL = "https://teachablemachine.withgoogle.com/models/IgQcDHOgn\"
+const MODEL_URL = "https://teachablemachine.withgoogle.com/models/IgQcDHOgn/"
 
 let model = null;
 let chart = null;
