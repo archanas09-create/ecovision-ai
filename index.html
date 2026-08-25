@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoVision AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay">
+      <div class="brand-row">
+        <img class="logo" src="logo.png" alt="EcoVision Logo" />
+        <div>
+          <h1>EcoVision AI</h1>
+          <p>Intelligent Waste Segregation & Recycling Assistant</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card span-2">
+      <h2>Welcome to EcoVision</h2>
+      <img class="banner" src="waste.jpeg" alt="Waste Management Banner" />
+      <p class="intro">
+        Upload an image or use camera to detect waste category and get disposal guidance.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Upload Waste Image</h2>
+      <input type="file" id="imageUpload" accept="image/*" />
+      <img id="preview" alt="Preview" />
+      <button id="predictUploadBtn">Predict Uploaded Image</button>
+    </section>
+
+    <section class="card">
+      <h2>Use Camera</h2>
+      <video id="webcam" autoplay playsinline></video>
+      <div class="btn-row">
+        <button id="startCamBtn">Start Camera</button>
+        <button id="predictCamBtn">Predict Camera Frame</button>
+      </div>
+    </section>
+
+    <section class="card result-card">
+      <h2>Prediction Result</h2>
+      <div id="result">Model loading...</div>
+    </section>
+
+    <section class="card">
+      <h2>Waste Count Dashboard</h2>
+      <canvas id="statsChart"></canvas>
+    </section>
+
+    <section class="card span-2">
+      <h2>Recent Activity</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Confidence</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
